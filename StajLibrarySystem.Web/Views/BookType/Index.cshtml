@@ -1,0 +1,29 @@
+﻿@model IEnumerable<StajLibrarySystem.Core.BookType>
+
+<h2>Book Types</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Create New Book Type</a>
+
+<table class="table table-bordered table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var bookType in Model)
+        {
+            <tr>
+                <td>@bookType.Id</td>
+                <td>@bookType.Name</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@bookType.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@bookType.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

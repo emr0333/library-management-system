@@ -1,0 +1,29 @@
+﻿@model StajLibrarySystem.Core.Author
+
+<h2>Delete Author</h2>
+
+<div class="alert alert-danger">
+    Are you sure you want to delete this author?
+</div>
+
+<table class="table table-bordered table-striped table-hover">
+    <tr>
+        <th>Id</th>
+        <td>@Model.Id</td>
+    </tr>
+    <tr>
+        <th>First Name</th>
+        <td>@Model.FirstName</td>
+    </tr>
+    <tr>
+        <th>Last Name</th>
+        <td>@Model.LastName</td>
+    </tr>
+</table>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

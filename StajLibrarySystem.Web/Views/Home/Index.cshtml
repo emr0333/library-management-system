@@ -1,0 +1,107 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-5">Library Management System</h1>
+    <p class="lead">Dashboard overview of the library system.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Total Members</h5>
+                <h2>@ViewBag.TotalMembers</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Total Books</h5>
+                <h2>@ViewBag.TotalBooks</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Active Borrowings</h5>
+                <h2>@ViewBag.ActiveBorrowings</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-center shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Returned Borrowings</h5>
+                <h2>@ViewBag.ReturnedBorrowings</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <h3 class="mb-3">System Modules</h3>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <a asp-controller="Member" asp-action="Index" class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Members</h5>
+                        <p class="card-text text-muted">Manage library members.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a asp-controller="Author" asp-action="Index" class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Authors</h5>
+                        <p class="card-text text-muted">Manage book authors.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a asp-controller="BookType" asp-action="Index" class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Book Types</h5>
+                        <p class="card-text text-muted">Manage book categories.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a asp-controller="Book" asp-action="Index" class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Books</h5>
+                        <p class="card-text text-muted">Manage library books.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a asp-controller="Borrowing" asp-action="Index" class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Borrowings</h5>
+                        <p class="card-text text-muted">Manage borrowing and return operations.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

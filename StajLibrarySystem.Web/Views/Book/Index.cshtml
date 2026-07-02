@@ -1,0 +1,49 @@
+﻿@model IEnumerable<StajLibrarySystem.Core.Book>
+
+<h2>Books</h2>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a asp-action="Create" class="btn btn-primary">Create New Book</a>
+
+    <form asp-action="Index" method="get" class="d-flex">
+        <input type="text"
+               name="searchTerm"
+               value="@ViewBag.SearchTerm"
+               class="form-control me-2"
+               placeholder="Search by book name" />
+
+        <button type="submit" class="btn btn-outline-primary">Search</button>
+
+        <a asp-action="Index" class="btn btn-outline-secondary ms-2">Clear</a>
+    </form>
+</div>
+
+<table class="table table-bordered table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Book Name</th>
+            <th>Page Count</th>
+            <th>Author</th>
+            <th>Book Type</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Id</td>
+                <td>@book.Name</td>
+                <td>@book.PageCount</td>
+                <td>@book.Author?.FirstName @book.Author?.LastName</td>
+                <td>@book.BookType?.Name</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-warning btn-sm me-2">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@book.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

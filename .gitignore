@@ -1,0 +1,41 @@
+# Visual Studio
+.vs/
+
+# Build results
+bin/
+obj/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / JetBrains
+.idea/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# NuGet
+*.nupkg
+packages/
+
+# Test results
+TestResults/
+
+# Publish output
+publish/
+Release/
+Debug/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Local development settings
+appsettings.Development.json
