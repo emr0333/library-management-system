@@ -21,11 +21,15 @@ namespace StajLibrarySystem.DataAccess
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+
             modelBuilder.Entity<Borrowing>()
-                .Property(b => b.Id)
+                .Property(borrowing => borrowing.FineAmount)
                 .HasPrecision(18, 2);
 
-            base.OnModelCreating(modelBuilder);
+        
         }
     }
 }

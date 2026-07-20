@@ -63,17 +63,17 @@
                     }
                 </td>
                 <td>@borrowing.FineAmount</td>
-                <td>
+                <td class="text-center">
                     @if (!borrowing.IsReturned)
                     {
                         <form asp-action="Return" method="post" style="display:inline;">
                             <input type="hidden" name="bookId" value="@borrowing.BookId" />
-                            <button type="submit" class="btn btn-warning btn-sm">Return</button>
+                            <button type="submit" class="btn btn-edit btn-sm">Return</button>
                         </form>
                     }
                     else
                     {
-                        <span class="badge bg-success">Returned</span>
+                        <span class="text-success">Returned</span>
                     }
                 </td>
             </tr>

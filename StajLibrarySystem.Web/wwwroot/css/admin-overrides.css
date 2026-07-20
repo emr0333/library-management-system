@@ -1,0 +1,4 @@
+.btn-edit { color: #fff; background: #3563e9; border-color: #3563e9; }
+.btn-edit:hover { color: #fff; background: #254fc9; border-color: #254fc9; }
+.btn-delete { color: #3563e9; background: #eef3ff; border-color: #d8e3ff; }
+.btn-delete:hover { color: #fff; background: #3563e9; border-color: #3563e9; }

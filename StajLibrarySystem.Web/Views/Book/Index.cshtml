@@ -40,8 +40,8 @@
                 <td>@book.Author?.FirstName @book.Author?.LastName</td>
                 <td>@book.BookType?.Name</td>
                 <td>
-                    <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-warning btn-sm me-2">Edit</a>
-                    <a asp-action="Delete" asp-route-id="@book.Id" class="btn btn-danger btn-sm">Delete</a>
+                    <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-edit btn-sm me-2">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@book.Id" class="btn btn-delete btn-sm">Delete</a>
                 </td>
             </tr>
         }

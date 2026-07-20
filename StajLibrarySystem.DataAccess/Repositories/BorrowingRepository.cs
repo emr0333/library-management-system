@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using StajLibrarySystem.Core;
 
 namespace StajLibrarySystem.DataAccess.Repositories
@@ -36,6 +36,7 @@ namespace StajLibrarySystem.DataAccess.Repositories
                 .Where(borrowing => borrowing.MemberId == memberId && !borrowing.IsReturned)
                 .ToList();
         }
+        
         public Borrowing? GetActiveBorrowingByBookId(int bookId)
         {
             return _context.Borrowings

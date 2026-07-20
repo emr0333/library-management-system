@@ -5,9 +5,11 @@ namespace StajLibrarySystem.Business.Services
 {
     public class BorrowingService : IBorrowingService
     {
-        private const int MaxActiveBorrowLimit = 5;
-        private const decimal DailyFineAmount = 10;
+        private const int MaxActiveBorrowingsPerMember = 5;//bir üye 5 kitap alabilir
+        private const int BorrowingDurationDays = 14;//bir kitap 14 gün boyunca elde tutulabilir
+        private const decimal DailyFineAmount = 10;//iade edilmediği sürece gün başı ödenmesi gereken ceza TL r
 
+        private readonly TimeProvider _timeProvider;
         private readonly IBorrowingRepository _borrowingRepository;
         private readonly IBookRepository _bookRepository;
         private readonly IMemberRepository _memberRepository;
@@ -15,11 +17,14 @@ namespace StajLibrarySystem.Business.Services
         public BorrowingService(
             IBorrowingRepository borrowingRepository,
             IBookRepository bookRepository,
-            IMemberRepository memberRepository)
+           
+            IMemberRepository memberRepository,
+            TimeProvider timeProvider)
         {
             _borrowingRepository = borrowingRepository;
             _bookRepository = bookRepository;
             _memberRepository = memberRepository;
+            _timeProvider = timeProvider;
         }
 
         public void BorrowBook(int memberId, int bookId)
@@ -49,17 +54,21 @@ namespace StajLibrarySystem.Business.Services
                 .GetActiveBorrowingsByMemberId(memberId)
                 .Count();
 
-            if (activeBorrowCount >= MaxActiveBorrowLimit)
+            if (activeBorrowCount >= MaxActiveBorrowingsPerMember)
             {
-                throw new InvalidOperationException("A member can borrow a maximum of 5 books at the same time. One of the currently borrowed books must be returned before borrowing a new book.");
+                throw new InvalidOperationException(
+                    $"A member can borrow a maximum of {MaxActiveBorrowingsPerMember} books at the same time. " +
+                    "One of the currently borrowed books must be returned before borrowing a new book.");
             }
+
+            var borrowDate = _timeProvider.GetLocalNow().DateTime;
 
             var borrowing = new Borrowing
             {
                 BookId = bookId,
                 MemberId = memberId,
-                BorrowDate = DateTime.Now,
-                DueDate = DateTime.Now.AddDays(14),
+                BorrowDate = borrowDate,
+                DueDate = borrowDate.AddDays(BorrowingDurationDays),
                 IsReturned = false,
                 FineAmount = 0
             };
@@ -76,7 +85,7 @@ namespace StajLibrarySystem.Business.Services
                 throw new InvalidOperationException("No active borrowing record was found for this book.");
             }
 
-            DateTime returnDate = DateTime.Now;
+            DateTime returnDate = _timeProvider.GetLocalNow().DateTime;
 
             borrowing.ReturnDate = returnDate;
             borrowing.IsReturned = true;
